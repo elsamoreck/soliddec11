@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Becoming the Man Women Actually Want</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 40% 20%, rgba(227, 28, 37, 0.09) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(227, 28, 37, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            border: 1px solid var(--red);
+            padding: 10px 28px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-tag span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: var(--red);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 19px;
+            color: var(--gray);
+            max-width: 520px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .bar {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 20px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            float: left;
+            line-height: 0.7;
+            margin-right: 14px;
+            margin-top: 14px;
+            color: var(--red);
+        }
+
+        /* Trait Sections */
+        .trait {
+            padding: 95px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .trait-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 200px;
+            line-height: 0.7;
+            color: var(--off-black);
+            position: absolute;
+            top: 60px;
+            right: 0;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .trait-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .trait-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .trait-label .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--red);
+        }
+
+        .trait-label span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--gray);
+        }
+
+        .trait h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 40px;
+            letter-spacing: 1px;
+            line-height: 1.02;
+            margin-bottom: 28px;
+            max-width: 550px;
+        }
+
+        .trait p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 20px;
+        }
+
+        .trait strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .trait em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* What She Feels Box */
+        .feels-box {
+            background: var(--off-black);
+            padding: 28px 30px;
+            margin-top: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feels-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--red);
+        }
+
+        .feels-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .feels-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+            font-style: italic;
+        }
+
+        /* How to Build Box */
+        .build-box {
+            background: rgba(227, 28, 37, 0.06);
+            border: 1px solid rgba(227, 28, 37, 0.15);
+            padding: 26px 28px;
+            margin-top: 20px;
+        }
+
+        .build-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .build-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Divider Quote */
+        .divider-quote {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .divider-quote-inner {
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        .divider-quote-inner::before,
+        .divider-quote-inner::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 1px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .divider-quote-inner::before {
+            right: calc(100% + 20px);
+        }
+
+        .divider-quote-inner::after {
+            left: calc(100% + 20px);
+        }
+
+        .divider-quote p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .divider-quote .accent {
+            color: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 75px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .trait-number {
+                font-size: 120px;
+                top: 70px;
+            }
+            
+            .divider-quote-inner::before,
+            .divider-quote-inner::after {
+                display: none;
+            }
+            
+            .bottom-block {
+                padding: 55px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-tag">
+            <span>THE BLUEPRINT</span>
+        </div>
+        <h1>BECOMING THE MAN<br><span class="accent">WOMEN ACTUALLY</span><br>WANT</h1>
+        <p class="hero-sub">Forget what they say in surveys. Here's what actually makes women feel attraction—and how to embody it.</p>
+        <div class="scroll-cue">
+            <span class="label">READ</span>
+            <div class="bar"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Ask women what they want and they'll give you a list: kind, funny, good listener, ambitious. Ask them who they're actually attracted to and you'll see something different—something harder to articulate but impossible to fake.</p>
+            <p>The men women want aren't following a checklist. They've developed something deeper—a way of being that triggers attraction at an instinctive level.</p>
+            <p>Here are the four traits that matter most.</p>
+        </section>
+
+        <section class="trait">
+            <div class="trait-number">01</div>
+            <div class="trait-content">
+                <div class="trait-label">
+                    <span class="dot"></span>
+                    <span>CORE TRAIT</span>
+                </div>
+                <h2>UNSHAKEABLE SELF-WORTH</h2>
+                <p>This is the foundation everything else is built on. <strong>A man who knows his own value—independent of external validation—is magnetic.</strong> He doesn't need her approval to feel good about himself. He doesn't crumble when challenged. He doesn't change who he is to fit what he thinks she wants.</p>
+                <p>Women feel this immediately. It's in how you hold eye contact. How you respond to tests. How you handle rejection. <em>Your sense of worth isn't up for negotiation</em>—and that certainty is intoxicating.</p>
+                <p>This isn't arrogance. Arrogance is insecurity wearing a mask. Real self-worth is quiet. It doesn't need to announce itself or prove anything. It just... is.</p>
+                <div class="feels-box">
+                    <h3>WHAT SHE FEELS</h3>
+                    <p>"He's not trying to impress me. He's not anxious about whether I like him. He's just... solid. I feel like I can trust him because he trusts himself."</p>
+                </div>
+                <div class="build-box">
+                    <h3>HOW TO BUILD IT</h3>
+                    <p>Keep promises to yourself. Set goals and hit them. Build a life you're proud of. Stop seeking validation from others and start generating it internally. Your self-worth grows from evidence—create that evidence daily.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="trait">
+            <div class="trait-number">02</div>
+            <div class="trait-content">
+                <div class="trait-label">
+                    <span class="dot"></span>
+                    <span>CORE TRAIT</span>
+                </div>
+                <h2>DIRECTION AND PURPOSE</h2>
+                <p>A man going somewhere is attractive. A man drifting is not. <strong>Women are drawn to men with a clear sense of direction</strong>—not because they want your success, but because purpose signals strength, focus, and the ability to lead.</p>
+                <p>This doesn't mean you need to be a CEO or have your entire life figured out. It means you have something you're building, something you care about, something that gets you out of bed that isn't her.</p>
+                <p><em>Purpose creates polarity.</em> When you have your own direction, she can either join you or not—but you're moving regardless. That's far more attractive than a man who makes her the center of his universe.</p>
+                <div class="feels-box">
+                    <h3>WHAT SHE FEELS</h3>
+                    <p>"He has his own thing going on. I'm not his whole world—I'm joining something already in motion. That makes me want to be part of it even more."</p>
+                </div>
+                <div class="build-box">
+                    <h3>HOW TO BUILD IT</h3>
+                    <p>Define what you want your life to look like in 5 years. Work backward. Set monthly, weekly, daily targets. Let your purpose be visible in how you spend your time. A man with direction doesn't have to talk about it—it shows.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-quote">
+            <div class="divider-quote-inner">
+                <p>SHE WANTS A MAN WHO <span class="accent">CHOSE</span> HER—<br>NOT ONE WHO <span class="accent">NEEDS</span> HER</p>
+            </div>
+        </div>
+
+        <section class="trait">
+            <div class="trait-number">03</div>
+            <div class="trait-content">
+                <div class="trait-label">
+                    <span class="dot"></span>
+                    <span>CORE TRAIT</span>
+                </div>
+                <h2>EMOTIONAL GROUNDEDNESS</h2>
+                <p>Women don't want a man who's emotionless. They want a man who <em>feels deeply but isn't controlled by his feelings.</em> Someone who can experience anger without exploding. Sadness without collapsing. Desire without becoming desperate.</p>
+                <p><strong>Emotional groundedness is the ability to feel without being swept away.</strong> You acknowledge your emotions, you express them appropriately, but you don't let them run the show. You remain the captain of your ship even in stormy waters.</p>
+                <p>This creates profound safety. She knows she can express herself fully without destabilizing you. She knows that when things get hard, you won't fall apart. That stability lets her relax into her own emotions.</p>
+                <div class="feels-box">
+                    <h3>WHAT SHE FEELS</h3>
+                    <p>"He doesn't get rattled. When I'm emotional, he stays calm without dismissing me. I feel like I can fall apart if I need to because he'll still be standing."</p>
+                </div>
+                <div class="build-box">
+                    <h3>HOW TO BUILD IT</h3>
+                    <p>Practice pausing before reacting. Learn to name your emotions without being hijacked by them. Develop stress management tools—exercise, meditation, journaling. The goal isn't to suppress feelings but to expand your capacity to hold them.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="trait">
+            <div class="trait-number">04</div>
+            <div class="trait-content">
+                <div class="trait-label">
+                    <span class="dot"></span>
+                    <span>CORE TRAIT</span>
+                </div>
+                <h2>BOLD AUTHENTICITY</h2>
+                <p>Most men hide. They hide their opinions to avoid conflict. Their desires to avoid rejection. Their edges to seem more palatable. The result is a beige, forgettable version of themselves that nobody—including women—finds compelling.</p>
+                <p><strong>The man women want is unapologetically himself.</strong> He says what he thinks. He goes after what he wants. He has opinions, preferences, boundaries—and he doesn't apologize for them.</p>
+                <p>This isn't about being aggressive or offensive. It's about <em>refusing to shrink yourself to fit in.</em> It's about letting yourself be fully seen—your humor, your flaws, your desires—without hiding behind a mask of niceness.</p>
+                <div class="feels-box">
+                    <h3>WHAT SHE FEELS</h3>
+                    <p>"I know exactly who he is. He's not performing or trying to be what he thinks I want. That honesty is so rare—and so attractive. I actually feel like I know him."</p>
+                </div>
+                <div class="build-box">
+                    <h3>HOW TO BUILD IT</h3>
+                    <p>Start expressing preferences instead of always deferring. Share opinions even when they might not be popular. Let yourself want what you want without shame. The discomfort of being seen is the price of genuine connection—pay it.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>These traits aren't techniques—they're transformations. You can't fake self-worth, purpose, groundedness, or authenticity. You have to build them. But once you do, attraction stops being something you chase. It becomes something you naturally generate.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
